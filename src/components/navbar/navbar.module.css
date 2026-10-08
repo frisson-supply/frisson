@@ -1,0 +1,516 @@
+@layer components {
+    .wrapper {
+        --nav-deep: hsl(5deg 90% 12%);
+        --nav-ease: cubic-bezier(0.64, 0, 0.02, 1);
+        --nav-height: 3.75rem;
+        /* open items sit a bit shorter than the resting menu button; the bar is
+           bottom-aligned so it shrinks from the top */
+        --nav-item-height: 3.25rem;
+        --nav-item-width: 11rem;
+        --nudge-ease: cubic-bezier(0.22, 1, 0.36, 1);
+        --reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+        /* flex centring instead of translateX(-50%): a transform puts text on half
+           pixels and it snaps sideways when the width animates */
+        bottom: 0;
+        display: flex;
+        inset-inline: 0;
+        justify-content: center;
+        pointer-events: none;
+        position: fixed;
+        z-index: 50;
+    }
+
+    /* invisible padding widens the hover zone so a slightly off mouse doesn't
+       collapse the bar. it only catches the pointer once the bar is open (:hover
+       still reaches .nav through the bar itself), so the closed bar doesn't eat
+       clicks around it */
+    .nav {
+        padding: var(--space-lg);
+    }
+
+    .nav:hover,
+    .nav:has(:focus-visible),
+    .navWrapper,
+    .drawer {
+        pointer-events: auto;
+    }
+
+    /* the global orange ring vanishes against the orange bar, the links'
+       clip-path cuts off anything drawn outside, and an inset outline sits under
+       the positioned bg spans, so draw the ring as a last-painted ::after */
+    .navLink:focus-visible,
+    .menuButton:focus-visible {
+        outline: none;
+    }
+
+    .navLink:focus-visible::after,
+    .menuButton:focus-visible::after {
+        border: 2px solid hsl(0deg 0% 100%);
+        content: '';
+        inset: 4px;
+        pointer-events: none;
+        position: absolute;
+    }
+
+    .drawer :focus-visible {
+        outline: 2px solid hsl(0deg 0% 100%);
+        outline-offset: var(--focus-offset);
+    }
+
+    .navWrapper {
+        align-items: flex-end;
+        display: flex;
+        height: var(--nav-height);
+        position: relative;
+    }
+
+    .langSwitch {
+        display: none;
+    }
+
+    .menuButton {
+        background: none;
+        border: none;
+        cursor: pointer;
+        display: block;
+        height: var(--nav-height);
+        overflow: hidden;
+        padding: 0;
+        position: relative;
+        text-decoration: none;
+        transition:
+            height 0.6s var(--nav-ease),
+            width 0.6s var(--nav-ease);
+        width: 15rem;
+    }
+
+    /* desktop has every link in the bar, so the middle slot is a link to work there
+       and only toggles the drawer on touch / narrow screens */
+    .menuLink {
+        display: none;
+    }
+
+    @media (min-width: 80em) {
+        .menuButton {
+            width: clamp(15rem, 13.5vw, 16rem);
+        }
+    }
+
+    .menuButtonInner {
+        height: 100%;
+        width: 100%;
+    }
+
+    .menuButtonBox {
+        align-items: center;
+        display: flex;
+        gap: var(--space-md);
+        height: 100%;
+        padding-inline: var(--space-md);
+        position: relative;
+        transition: gap 0.6s var(--nav-ease);
+        width: 100%;
+    }
+
+    /* spacer instead of space-between: flex-grow animates, justify-content snaps */
+    .menuButtonBox::before {
+        content: '';
+        flex-grow: 1;
+        order: 1;
+        transition: flex-grow 0.6s var(--nav-ease);
+    }
+
+    .menuButtonBg {
+        background-color: var(--color-bright);
+        inset: 0;
+        position: absolute;
+        transition: background-color 0.4s ease;
+    }
+
+    .menuButtonIcon {
+        background-color: white;
+        flex-shrink: 0;
+        height: 0.875rem;
+        position: relative;
+        transition: width 0.6s var(--nav-ease);
+        width: 0.875rem;
+        z-index: 1;
+    }
+
+    /* both labels share one grid cell so they can swap with the masked reveal */
+    .menuButtonClip {
+        display: grid;
+        order: 2;
+        overflow: hidden;
+        position: relative;
+        transition: translate 0.3s var(--nudge-ease);
+        z-index: 1;
+    }
+
+    .menuButtonText {
+        color: white;
+        display: block;
+        font-size: 1rem;
+        font-weight: var(--font-weight-normal);
+        grid-area: 1 / 1;
+        justify-self: end;
+        transition: transform 0.3s var(--reveal-ease) 0.3s;
+        white-space: nowrap;
+    }
+
+    .menuButtonTextAlt {
+        justify-self: start;
+        transform: translateY(110%);
+        transition-delay: 0s;
+    }
+
+    @media (min-width: 80em) {
+        .menuButtonText {
+            font-size: clamp(1rem, 0.9vw, 1.125rem);
+        }
+    }
+
+    .navLink {
+        display: none;
+    }
+
+    /* drawer: full-width sheet that slides up from the bottom */
+    .drawer {
+        animation: drawer-up 0.5s var(--reveal-ease);
+        background-color: var(--color-bright);
+        border: 0;
+        flex-direction: column;
+        inset: auto 0 0;
+        margin: 0;
+        max-height: 100dvh;
+        max-width: none;
+        min-height: 50dvh;
+        padding: var(--space-lg);
+        transition:
+            translate 0.4s var(--nav-ease),
+            display 0.4s allow-discrete,
+            overlay 0.4s allow-discrete;
+        width: 100%;
+    }
+
+    .drawer:popover-open {
+        display: flex;
+    }
+
+    /* exit: slide back down (progressive; without allow-discrete it just closes) */
+    .drawer:not(:popover-open) {
+        translate: 0 100%;
+    }
+
+    .drawer::backdrop {
+        animation: drawer-fade 0.5s ease;
+        background-color: hsl(0deg 0% 0% / 40%);
+    }
+
+    .drawerClose {
+        align-self: flex-end;
+        background: none;
+        border: 0;
+        color: hsl(0deg 0% 100%);
+        cursor: pointer;
+        font: inherit;
+        font-size: 1.125rem;
+    }
+
+    .drawerLinks {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-md);
+        margin-top: var(--space-xl);
+    }
+
+    .drawerLink {
+        --d: 0.2s;
+
+        color: hsl(0deg 0% 100%);
+        text-decoration: none;
+    }
+
+    .drawerLink:nth-child(2) {
+        --d: 0.25s;
+    }
+
+    .drawerLink:nth-child(3) {
+        --d: 0.3s;
+    }
+
+    .drawerLink:nth-child(4) {
+        --d: 0.35s;
+    }
+
+    .drawerLink[aria-current='page'] {
+        opacity: 0.6;
+    }
+
+    .drawerMask {
+        display: block;
+        overflow: hidden;
+    }
+
+    .drawerText {
+        animation: drawer-reveal 0.6s var(--reveal-ease) var(--d) both;
+        display: block;
+        font-size: 2.25rem;
+        line-height: 1.2;
+    }
+
+    @keyframes drawer-up {
+        from {
+            translate: 0 100%;
+        }
+    }
+
+    @keyframes drawer-fade {
+        from {
+            opacity: 0;
+        }
+    }
+
+    @keyframes drawer-reveal {
+        from {
+            transform: translateY(110%);
+        }
+    }
+
+    @media (hover: hover) and (pointer: fine) and (width >= 56em) {
+        /* stagger: inner links lead on enter, outer links lead on exit */
+        .navLink {
+            --delay-in: 0s;
+            --delay-out: 0.15s;
+
+            align-items: center;
+            clip-path: inset(0 -1px);
+            display: flex;
+            height: var(--nav-item-height);
+            justify-content: flex-start;
+            position: relative;
+            text-decoration: none;
+            transition: width 0.6s var(--nav-ease) var(--delay-out);
+            width: 0;
+        }
+
+        .navLinkOuter {
+            --delay-in: 0.15s;
+            --delay-out: 0s;
+        }
+
+        /* ponytail: colour by position, deep (left) to bright (right); indices count
+           the hidden menu toggle (3) and the menu link (4), Journal falls back to bright */
+        .navLink:nth-child(1) {
+            --link-bg: color-mix(
+                in oklch,
+                var(--color-bright),
+                var(--nav-deep) 85%
+            );
+        }
+
+        .navLink:nth-child(2) {
+            --link-bg: color-mix(
+                in oklch,
+                var(--color-bright),
+                var(--nav-deep) 60%
+            );
+        }
+
+        .navLink:nth-child(5) {
+            --link-bg: color-mix(
+                in oklch,
+                var(--color-bright),
+                var(--nav-deep) 15%
+            );
+        }
+
+        /* sits on top of the middle slot and reuses the link reveal, arriving last */
+        .langSwitch {
+            --delay-in: 0.3s;
+            --delay-out: 0s;
+            --link-bg: color-mix(
+                in oklch,
+                var(--color-bright),
+                var(--nav-deep) 60%
+            );
+
+            align-items: center;
+            background: none;
+            border: 0;
+            bottom: 100%;
+            cursor: pointer;
+            display: flex;
+            font: inherit;
+            height: 2.75rem;
+            inset-inline: 0;
+            margin: 0 auto var(--space-md);
+            padding: 0;
+            pointer-events: none;
+            position: absolute;
+            width: fit-content;
+        }
+
+        /* only clickable once the bar is open, so the empty spot above it doesn't
+           trigger the hover */
+        .nav:hover .langSwitch,
+        .nav:has(:focus-visible) .langSwitch {
+            pointer-events: auto;
+        }
+
+        .langSwitch:focus-visible {
+            outline: none;
+        }
+
+        .langSwitch:focus-visible::after {
+            border: 2px solid hsl(0deg 0% 100%);
+            content: '';
+            inset: 4px;
+            pointer-events: none;
+            position: absolute;
+        }
+
+        /* bg bleeds 1px into neighbours (link clips with clip-path, not overflow)
+           so antialiased edges don't show a hairline seam while widths animate */
+        .navLinkBg {
+            background-color: var(--link-bg, var(--color-bright));
+            inset: 0 -1px;
+            position: absolute;
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition:
+                transform 0.4s var(--nav-ease) var(--delay-out),
+                background-color 0.2s ease;
+        }
+
+        /* masked line reveal: text slides up out of an overflow-hidden line box */
+        .navLinkMask {
+            display: block;
+            flex-shrink: 0;
+            margin-inline: var(--space-md);
+            overflow: hidden;
+            position: relative;
+            transition: translate 0.3s var(--nudge-ease);
+        }
+
+        .navLinkText {
+            color: hsl(0deg 0% 100%);
+            display: block;
+            font-size: 1rem;
+            font-weight: var(--font-weight-normal);
+            transform: translateY(110%);
+            transition: transform 0.3s var(--reveal-ease) var(--delay-out);
+            white-space: nowrap;
+        }
+
+        /* ponytail: :has(:focus-visible) opens it for keyboard users, but not after a mouse click leaves focus behind */
+        .nav:hover .navLink,
+        .nav:has(:focus-visible) .navLink {
+            transition-delay: var(--delay-in);
+            width: var(--nav-item-width);
+        }
+
+        /* wait for the slot to mostly open, so the block reads as rising, not widening */
+        .nav:hover .navLinkBg,
+        .nav:has(:focus-visible) .navLinkBg {
+            transform: none;
+            transition-delay: calc(0.15s + var(--delay-in)), 0s;
+        }
+
+        /* extra delay on enter only, so text leaves first on reverse */
+        .nav:hover .navLinkText,
+        .nav:has(:focus-visible) .navLinkText {
+            transform: none;
+            transition-delay: calc(0.35s + var(--delay-in));
+            transition-duration: 0.5s;
+        }
+
+        /* nudge on the mask, not the text, so the mask doesn't clip it sideways */
+        .navLink:hover .navLinkMask,
+        .navLink:focus-visible .navLinkMask {
+            translate: 0.5rem 0;
+        }
+
+        .menuLink {
+            display: block;
+        }
+
+        .menuToggle {
+            display: none;
+        }
+
+        .nav:hover .menuButton,
+        .nav:has(:focus-visible) .menuButton {
+            height: var(--nav-item-height);
+            width: var(--nav-item-width);
+        }
+
+        /* on open the menu button turns into a plain nav item: icon out, label slides left */
+        .nav:hover .menuButtonBox,
+        .nav:has(:focus-visible) .menuButtonBox {
+            gap: 0;
+        }
+
+        .nav:hover .menuButtonBox::before,
+        .nav:has(:focus-visible) .menuButtonBox::before {
+            flex-grow: 0;
+        }
+
+        .nav:hover .menuButtonIcon,
+        .nav:has(:focus-visible) .menuButtonIcon {
+            transition-duration: 0.25s;
+            width: 0;
+        }
+
+        /* Menu leaves straight away, the work label arrives with the other links' text */
+        .nav:hover .menuButtonText,
+        .nav:has(:focus-visible) .menuButtonText {
+            transform: translateY(-110%);
+            transition-delay: 0s;
+        }
+
+        .nav:hover .menuButtonTextAlt,
+        .nav:has(:focus-visible) .menuButtonTextAlt {
+            transform: none;
+            transition-delay: 0.35s;
+            transition-duration: 0.5s;
+        }
+
+        .menuButton:hover .menuButtonClip,
+        .menuButton:focus-visible .menuButtonClip {
+            translate: 0.5rem 0;
+        }
+
+        .nav:hover .menuButtonBg,
+        .nav:has(:focus-visible) .menuButtonBg {
+            background-color: color-mix(
+                in oklch,
+                var(--color-bright),
+                var(--nav-deep) 35%
+            );
+        }
+
+        /* hover: lift the item's own colour a step towards white */
+        .navLink:hover .navLinkBg,
+        .navLink:focus-visible .navLinkBg,
+        .langSwitch:hover .navLinkBg,
+        .langSwitch:focus-visible .navLinkBg {
+            background-color: color-mix(
+                in oklch,
+                var(--link-bg, var(--color-bright)),
+                hsl(0deg 0% 100%) 15%
+            );
+        }
+
+        .menuButton:hover .menuButtonBg,
+        .menuButton:focus-visible .menuButtonBg {
+            background-color: color-mix(
+                in oklch,
+                color-mix(in oklch, var(--color-bright), var(--nav-deep) 35%),
+                hsl(0deg 0% 100%) 15%
+            );
+            transition-duration: 0.2s;
+        }
+    }
+}

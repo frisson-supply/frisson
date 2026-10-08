@@ -1,14 +1,40 @@
 {
-  "name": "frisson-temp",
-  "private": true,
-  "version": "0.0.1",
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
-  },
-  "devDependencies": {
-    "vite": "^7.3.0"
-  }
+    "name": "frisson",
+    "version": "0.1.0",
+    "private": true,
+    "scripts": {
+        "dev": "next dev",
+        "build": "next build",
+        "start": "next start",
+        "lint": "eslint",
+        "prepare": "husky"
+    },
+    "dependencies": {
+        "geist": "^1.7.1",
+        "next": "16.2.9",
+        "react": "19.2.0",
+        "react-dom": "19.2.0"
+    },
+    "devDependencies": {
+        "@commitlint/cli": "^20.1.0",
+        "@commitlint/config-conventional": "^20.0.0",
+        "@types/node": "^20",
+        "@types/react": "^19",
+        "@types/react-dom": "^19",
+        "eslint": "^9",
+        "eslint-config-next": "16.0.1",
+        "eslint-plugin-check-file": "^3.3.1",
+        "eslint-plugin-import": "^2.32.0",
+        "eslint-plugin-jsx-a11y": "^6.10.2",
+        "globals": "^16.5.0",
+        "husky": "^9.1.7",
+        "prettier": "^3.6.2",
+        "stylelint": "^16.25.0",
+        "stylelint-config-standard": "^39.0.1",
+        "stylelint-order": "^7.0.0",
+        "stylelint-plugin-use-baseline": "^1.1.0",
+        "typescript": "^5",
+        "typescript-eslint": "^8.46.3"
+    },
+    "packageManager": "pnpm@10.21.0+sha512.da3337dbe43571e84cec9a3a28fbb8b35b8c8e59cef78af8b738e3eb6c8b1b4f87ceebb9c7b2c2a0ee9e33ea5b9f22"
 }

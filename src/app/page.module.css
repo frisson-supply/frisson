@@ -1,0 +1,40 @@
+@layer pages {
+    .intro {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-lg);
+        max-width: 100%;
+        padding-block: var(--space-2xl);
+    }
+
+    @media (min-width: 768px) {
+        .intro {
+            max-width: 70%;
+        }
+    }
+
+    .title {
+        font-size: var(--font-size-base);
+        font-weight: var(--font-weight-bold);
+    }
+
+    .lead {
+        font-size: var(--font-size-base);
+        font-weight: var(--font-weight-normal);
+        line-height: var(--line-height-relaxed);
+    }
+
+    .def {
+        color: var(--color-muted-foreground);
+    }
+
+    .link {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: var(--underline-offset);
+    }
+
+    .link:hover {
+        color: var(--color-bright);
+    }
+}
