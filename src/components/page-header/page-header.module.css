@@ -1,0 +1,49 @@
+@layer components {
+    .header {
+        display: flex;
+        gap: 0.625rem;
+        align-items: center;
+        line-height: 1.3;
+    }
+
+    .brand {
+        font-size: inherit;
+        font-weight: var(--font-weight-medium);
+        text-decoration: none;
+    }
+
+    /* the symbol's stop and its fainter echo, stacked */
+    .separator {
+        display: flex;
+        flex-direction: column;
+        gap: 0.125rem;
+
+        &::before,
+        &::after {
+            width: 0.3125rem;
+            height: 0.3125rem;
+            content: "";
+            background-color: var(--color-bright);
+        }
+
+        &::after {
+            opacity: 0.4;
+        }
+    }
+
+    .page {
+        font-size: inherit;
+        font-weight: var(--font-weight-normal);
+        color: var(--color-muted-foreground);
+        text-decoration: none;
+    }
+
+    .on-colour {
+        color: hsl(0deg 0% 100%);
+
+        .page {
+            color: inherit;
+            opacity: 0.65;
+        }
+    }
+}

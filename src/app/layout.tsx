@@ -11,7 +11,11 @@ export const metadata: Metadata = {
     description:
         'Frisson is a small, independent design & development workshop. Every project is built with intention: nothing accidental, nothing generic.',
     icons: {
-        icon: '/favicon.svg',
+        // blue in `next dev` so a local tab is easy to tell from the live site
+        icon:
+            process.env.NODE_ENV === 'development'
+                ? '/favicon-dev.svg'
+                : '/favicon.svg',
     },
 }
 

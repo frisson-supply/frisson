@@ -1,0 +1,9 @@
+@layer components {
+    /* pan-y: vertical swipes still scroll the page, sideways strokes go to the canvas */
+    .canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: pan-y;
+    }
+}

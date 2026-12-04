@@ -10,21 +10,27 @@ html {
         --color-border: hsl(0deg 0% 90%);
         --color-bright: #ff5a1e;
         --color-bright-hover: #ff7444;
+        --color-deep: #3a0803;
         --color-focus: #ff5a1e;
         --color-foreground: hsl(0deg 0% 4%);
         --color-muted-foreground: hsl(0deg 0% 45%);
+        --color-surface: hsl(0deg 0% 96%);
         --focus-offset: 2px;
         --underline-offset: 0.2rem;
 
-        --container-width: 72rem;
-
         --font-size-sm: 0.875rem;
         --font-size-base: 1rem;
+        --font-size-display: clamp(1.75rem, 1rem + 2.8vw, 3rem);
 
         --font-weight-normal: 400;
+        --font-weight-medium: 500;
         --font-weight-bold: 700;
 
         --line-height-relaxed: 1.6;
+
+        --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+        --page-margin: 0.5rem;
 
         --space-md: 1rem;
         --space-lg: 1.5rem;
@@ -36,24 +42,28 @@ html {
     *::after,
     *::before {
         box-sizing: border-box;
-        margin: 0;
         padding: 0;
+        margin: 0;
     }
 
     html {
         background-color: var(--color-background);
         scroll-behavior: smooth;
+
+        @media (prefers-reduced-motion: reduce) {
+            scroll-behavior: auto;
+        }
     }
 
     body {
-        background-color: var(--color-background);
-        color: var(--color-foreground);
         display: flex;
         flex-direction: column;
+        min-height: 100dvh;
         font-family: var(--font-geist-sans, system-ui, sans-serif);
         font-size: var(--font-size-base);
         line-height: var(--line-height-relaxed);
-        min-height: 100dvh;
+        color: var(--color-foreground);
+        background-color: var(--color-background);
     }
 
     main {
@@ -62,11 +72,11 @@ html {
 
     a {
         color: inherit;
-    }
 
-    a:focus-visible {
-        outline: 2px solid var(--color-focus);
-        outline-offset: var(--focus-offset);
+        &:focus-visible {
+            outline: 2px solid var(--color-focus);
+            outline-offset: var(--focus-offset);
+        }
     }
 
     img,
@@ -75,17 +85,14 @@ html {
         max-width: 100%;
     }
 
+    /* ponytail: not nested, & can't represent the pseudo-elements */
     @media (prefers-reduced-motion: reduce) {
-        html {
-            scroll-behavior: auto;
-        }
-
         *,
         *::before,
         *::after {
-            animation-duration: 0.01ms !important;
-            animation-iteration-count: 1 !important;
-            transition-duration: 0.01ms !important;
+            transition-duration: 0.01ms;
+            animation-duration: 0.01ms;
+            animation-iteration-count: 1;
         }
     }
 }

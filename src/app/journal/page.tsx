@@ -1,24 +1,25 @@
 import type { Metadata } from 'next'
 
 import styles from '@/app/page.module.css'
-import { Container } from '@/components/container'
-import { List } from '@/components/list'
+import { PageHeader } from '@/components/page-header'
 import { notes } from '@/content/placeholder'
 
 export const metadata: Metadata = { title: 'Journal · Frisson' }
 
 const JournalPage = () => (
-    <main>
-        <Container>
-            <section className={styles.intro}>
-                <h1 className={styles.title}>Journal</h1>
-                <p className={styles.lead}>
-                    Short notes from the workshop: progress, sketches, and
-                    things we learned along the way.
-                </p>
-                <List items={notes} />
-            </section>
-        </Container>
+    <main className={styles.page}>
+        <div className={styles.top}>
+            <PageHeader page="Journal" />
+            <p className={styles.small}>Notes, loosely pinned.</p>
+        </div>
+        <ul className={styles.notes}>
+            {notes.map(({ label, description }) => (
+                <li className={styles.note} key={label}>
+                    <span className={styles['note-title']}>{label}</span>
+                    <span className={styles['note-meta']}>{description}</span>
+                </li>
+            ))}
+        </ul>
     </main>
 )
 

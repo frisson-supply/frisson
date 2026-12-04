@@ -13,7 +13,7 @@ const DRAWER_ID = 'nav-drawer'
 // ponytail: Work lives in the bar's middle button on desktop, so the bar skips links[0]
 const links = [
     { href: paths.work.getHref(), label: 'Work' },
-    { href: paths.blog.getHref(), label: 'Blog' },
+    { href: paths.intent.getHref(), label: 'Intent' },
     { href: paths.about.getHref(), label: 'About' },
     { href: paths.contact.getHref(), label: 'Contact' },
     { href: paths.journal.getHref(), label: 'Journal' },
@@ -32,31 +32,37 @@ const NavLink = ({
     outer?: boolean
 }) => (
     <Link
+        aria-current={usePathname() === href ? 'page' : undefined}
         className={
-            outer ? `${styles.navLink} ${styles.navLinkOuter}` : styles.navLink
+            outer
+                ? `${styles['nav-link']} ${styles['nav-link-outer']}`
+                : styles['nav-link']
         }
         href={href}
     >
-        <span className={styles.navLinkBg} />
-        <span className={styles.navLinkMask}>
-            <span className={styles.navLinkText}>{label}</span>
+        <span className={styles['nav-link-bg']} />
+        <span className={styles['nav-link-mask']}>
+            <span className={styles['nav-link-text']}>{label}</span>
         </span>
     </Link>
 )
 
 // shared by the mobile toggle and the desktop link; isLink flips which label is announced
 const MenuLabel = ({ isLink }: { isLink?: boolean }) => (
-    <span className={styles.menuButtonInner}>
-        <span className={styles.menuButtonBox}>
-            <span className={styles.menuButtonBg} />
-            <span className={styles.menuButtonIcon} />
-            <span className={styles.menuButtonClip}>
-                <span aria-hidden={isLink} className={styles.menuButtonText}>
+    <span className={styles['menu-button-inner']}>
+        <span className={styles['menu-button-box']}>
+            <span className={styles['menu-button-bg']} />
+            <span className={styles['menu-button-icon']} />
+            <span className={styles['menu-button-clip']}>
+                <span
+                    aria-hidden={isLink}
+                    className={styles['menu-button-text']}
+                >
                     Menu
                 </span>
                 <span
                     aria-hidden={!isLink}
-                    className={`${styles.menuButtonText} ${styles.menuButtonTextAlt}`}
+                    className={`${styles['menu-button-text']} ${styles['menu-button-text-alt']}`}
                 >
                     All our work
                 </span>
@@ -71,13 +77,13 @@ const LanguageSwitch = () => {
 
     return (
         <button
-            className={styles.langSwitch}
+            className={styles['lang-switch']}
             onClick={() => setLang(lang === 'en' ? 'nl' : 'en')}
             type="button"
         >
-            <span className={styles.navLinkBg} />
-            <span className={styles.navLinkMask}>
-                <span className={styles.navLinkText}>
+            <span className={styles['nav-link-bg']} />
+            <span className={styles['nav-link-mask']}>
+                <span className={styles['nav-link-text']}>
                     {lang === 'en' ? 'Switch to Dutch' : 'Switch to English'}
                 </span>
             </span>
@@ -91,18 +97,21 @@ const Navbar = () => {
     return (
         <div className={styles.wrapper}>
             <nav className={styles.nav}>
-                <div className={styles.navWrapper}>
+                <div className={styles['nav-wrapper']}>
                     <NavLink {...links[1]} outer />
                     <NavLink {...links[2]} />
                     <button
-                        className={`${styles.menuButton} ${styles.menuToggle}`}
+                        className={`${styles['menu-button']} ${styles['menu-toggle']}`}
                         popoverTarget={DRAWER_ID}
                         type="button"
                     >
                         <MenuLabel />
                     </button>
                     <Link
-                        className={`${styles.menuButton} ${styles.menuLink}`}
+                        aria-current={
+                            pathname === links[0].href ? 'page' : undefined
+                        }
+                        className={`${styles['menu-button']} ${styles['menu-link']}`}
                         href={links[0].href}
                     >
                         <MenuLabel isLink />
@@ -113,26 +122,26 @@ const Navbar = () => {
                 </div>
                 <div className={styles.drawer} id={DRAWER_ID} popover="auto">
                     <button
-                        className={styles.drawerClose}
+                        className={styles['drawer-close']}
                         popoverTarget={DRAWER_ID}
                         popoverTargetAction="hide"
                         type="button"
                     >
                         Close
                     </button>
-                    <div className={styles.drawerLinks}>
+                    <div className={styles['drawer-links']}>
                         {links.map(({ href, label }) => (
                             <Link
                                 aria-current={
                                     pathname === href ? 'page' : undefined
                                 }
-                                className={styles.drawerLink}
+                                className={styles['drawer-link']}
                                 href={href}
                                 key={href}
                                 onClick={closeDrawer}
                             >
-                                <span className={styles.drawerMask}>
-                                    <span className={styles.drawerText}>
+                                <span className={styles['drawer-mask']}>
+                                    <span className={styles['drawer-text']}>
                                         {label}
                                     </span>
                                 </span>

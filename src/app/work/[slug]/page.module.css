@@ -1,0 +1,436 @@
+@layer pages {
+    /* sections stack on phones and sit on the 12-column grid from 48em */
+
+    /* type, same scale as the intent page */
+    .display {
+        font-size: clamp(2.25rem, 1rem + 3.9vw, 4rem);
+        font-weight: var(--font-weight-medium);
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+    }
+
+    .statement {
+        font-size: var(--font-size-display);
+        line-height: 1.15;
+        letter-spacing: -0.03em;
+    }
+
+    .large {
+        font-size: clamp(1.5rem, 1rem + 1.8vw, 2.25rem);
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+    }
+
+    .lede {
+        font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+        line-height: 1.35;
+        letter-spacing: -0.01em;
+    }
+
+    .small,
+    .caption {
+        font-size: var(--font-size-sm);
+        font-weight: var(--font-weight-normal);
+        color: var(--color-muted-foreground);
+    }
+
+    .muted {
+        color: var(--color-muted-foreground);
+    }
+
+    .heading {
+        font-size: inherit;
+        font-weight: var(--font-weight-normal);
+    }
+
+    /* section label: the brand square, then the label */
+    .label {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+        align-self: start;
+        font-size: var(--font-size-base);
+        font-weight: var(--font-weight-normal);
+
+        &::before {
+            width: 0.875rem;
+            height: 0.875rem;
+            content: "";
+            background-color: var(--color-bright);
+        }
+    }
+
+    .link {
+        justify-self: start;
+        text-decoration: underline;
+        text-underline-offset: var(--underline-offset);
+        transition: color 0.15s ease;
+
+        /* inline-block keeps the underline off the arrow */
+        &::after {
+            display: inline-block;
+            margin-inline-start: 0.375rem;
+            color: var(--color-bright);
+            content: "→" / "";
+        }
+
+        &:hover {
+            color: var(--color-bright);
+        }
+    }
+
+    /* ponytail: grey blocks until cases have images */
+    .image {
+        background-color: var(--color-border);
+    }
+
+    .figure {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    /* hero, on the project colour */
+    .hero {
+        display: grid;
+        gap: var(--space-xl) var(--space-md);
+        padding: var(--space-2xl) var(--page-margin);
+        color: hsl(0deg 0% 100%);
+        background-color: var(--case-colour);
+    }
+
+    .title {
+        font-size: clamp(6rem, 12.5vw, 11.25rem);
+        font-weight: var(--font-weight-medium);
+        line-height: 0.88;
+        letter-spacing: -0.05em;
+    }
+
+    .hero-image {
+        aspect-ratio: 4 / 5;
+    }
+
+    /* the rule follows the text colour, so it fades with it */
+    .fact {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-md);
+        padding-block: var(--space-md);
+        border-block-end: 1px solid
+            color-mix(in srgb, currentcolor 30%, transparent);
+
+        & dt {
+            opacity: 0.65;
+        }
+    }
+
+    .section {
+        display: grid;
+        gap: 2.5rem var(--space-md);
+        padding: var(--space-2xl) var(--page-margin);
+    }
+
+    .columns {
+        display: grid;
+        gap: var(--space-lg);
+    }
+
+    /* two columns on phones: the tall image on top, the pair under it */
+    .gallery {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-xl) var(--space-md);
+        padding: 0 var(--page-margin) var(--space-2xl);
+
+        & > .figure {
+            grid-column: 1 / -1;
+        }
+    }
+
+    .stack {
+        display: contents;
+    }
+
+    .tall {
+        aspect-ratio: 824 / 960;
+    }
+
+    .wide {
+        aspect-ratio: 584 / 400;
+    }
+
+    .approach {
+        background-color: var(--color-surface);
+    }
+
+    /* quote pinned to the bottom, level with the image */
+    .approach-text {
+        display: flex;
+        flex-direction: column;
+        gap: 2.5rem;
+        justify-content: space-between;
+    }
+
+    .intro {
+        display: flex;
+        flex-direction: column;
+        gap: 2.5rem;
+    }
+
+    .quote {
+        max-width: 41.5rem;
+        padding-inline-start: var(--space-lg);
+        border-inline-start: 1px solid var(--color-border);
+    }
+
+    .approach-image {
+        aspect-ratio: 824 / 720;
+    }
+
+    .principles,
+    .stats {
+        display: grid;
+        gap: var(--space-xl) var(--space-md);
+        list-style: none;
+    }
+
+    .principle,
+    .stat {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        padding-block-start: var(--space-md);
+        border-block-start: 1px solid var(--color-border);
+    }
+
+    .principle {
+        gap: 2.5rem;
+    }
+
+    .number {
+        color: var(--color-bright);
+    }
+
+    .detail {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        padding-block-end: var(--space-2xl);
+
+        & .caption {
+            padding-inline: var(--page-margin);
+        }
+    }
+
+    .cinema {
+        aspect-ratio: 16 / 9;
+    }
+
+    .words {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xl);
+        align-items: center;
+        padding: 6rem var(--page-margin);
+        color: var(--color-bright);
+        text-align: center;
+        background-color: var(--color-deep);
+
+        & .display {
+            max-width: 59rem;
+        }
+    }
+
+    .result {
+        row-gap: var(--space-2xl);
+    }
+
+    .narrow {
+        max-width: 59rem;
+    }
+
+    .next {
+        padding-block-start: 0;
+    }
+
+    .next-text {
+        display: flex;
+        flex-direction: column;
+        gap: 2.5rem;
+        justify-content: space-between;
+    }
+
+    .next-title {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-md);
+    }
+
+    .links {
+        display: flex;
+        gap: var(--space-xl);
+    }
+
+    .next-image {
+        aspect-ratio: 824 / 560;
+    }
+
+    /* one breakpoint for the whole page */
+    @media (min-width: 48em) {
+        .hero,
+        .section,
+        .gallery {
+            grid-template-columns: repeat(12, 1fr);
+        }
+
+        .section {
+            padding-block: 8rem;
+        }
+
+        .section > * {
+            grid-column: 1 / -1;
+        }
+
+        /* header and title share the top row, the image runs down beside the
+           summary and facts. the last row takes the slack so the facts stay
+           close to the summary */
+        .hero {
+            grid-template-rows: auto auto 1fr;
+            row-gap: 8rem;
+            padding-block-end: 8rem;
+        }
+
+        .hero > header {
+            grid-area: 1 / 1 / 2 / 7;
+            align-self: start;
+        }
+
+        .title {
+            grid-area: 1 / 7 / 2 / -1;
+        }
+
+        .summary {
+            grid-area: 2 / 1 / 3 / 7;
+        }
+
+        .hero-image {
+            grid-area: 2 / 7 / 4 / -1;
+        }
+
+        .facts {
+            grid-area: 3 / 1 / 4 / 7;
+        }
+
+        .fact {
+            padding-block: var(--space-lg);
+        }
+
+        .statement {
+            grid-column: 1 / 11;
+        }
+
+        .columns {
+            grid-template-columns: 1fr 1fr;
+            grid-column: 1 / 9;
+            gap: var(--space-md);
+            padding-block-start: var(--space-lg);
+        }
+
+        .gallery {
+            padding-block-end: 8rem;
+
+            & > .figure {
+                grid-column: 1 / 8;
+            }
+        }
+
+        .stack {
+            display: flex;
+            flex-direction: column;
+            grid-column: 8 / -1;
+            gap: 2.5rem;
+            padding-block-start: 10rem;
+        }
+
+        .approach {
+            row-gap: 8rem;
+        }
+
+        .approach-text {
+            grid-column: 1 / 6;
+        }
+
+        .approach-image {
+            grid-column: 6 / -1;
+        }
+
+        .principles,
+        .stats {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .detail {
+            padding-block-end: 8rem;
+        }
+
+        .words {
+            padding-block: 10rem;
+        }
+
+        .result {
+            row-gap: var(--space-2xl);
+        }
+
+        .next {
+            padding-block-start: 0;
+        }
+
+        .next-text {
+            grid-column: 1 / 6;
+        }
+
+        .next-image {
+            grid-column: 6 / -1;
+        }
+    }
+
+    /* the whole page starts on the project colour and fades to the background
+       as the hero scrolls away. without scroll timelines only the hero is
+       coloured and nothing fades */
+    @supports (animation-timeline: scroll()) {
+        .case {
+            background-color: var(--case-colour);
+            animation: case-page linear both;
+            animation-range: 10vh 70vh;
+            animation-timeline: scroll();
+        }
+
+        .hero {
+            background-color: transparent;
+        }
+
+        /* the header pins its own white on coloured sections, so it fades too */
+        .hero,
+        .hero > header {
+            animation: case-ink linear both;
+            animation-range: 10vh 70vh;
+            animation-timeline: scroll();
+        }
+    }
+
+    @keyframes case-page {
+        to {
+            background-color: var(--color-background);
+        }
+    }
+
+    @keyframes case-ink {
+        from {
+            color: hsl(0deg 0% 100%);
+        }
+
+        to {
+            color: var(--color-foreground);
+        }
+    }
+}

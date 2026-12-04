@@ -5,8 +5,11 @@ export const paths = {
     work: {
         getHref: () => '/work',
     },
-    blog: {
-        getHref: () => '/blog',
+    workDetail: {
+        getHref: (slug: string) => `/work/${slug}`,
+    },
+    intent: {
+        getHref: () => '/intent',
     },
     about: {
         getHref: () => '/about',

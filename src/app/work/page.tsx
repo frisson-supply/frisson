@@ -1,25 +1,51 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
 
 import styles from '@/app/page.module.css'
-import { Container } from '@/components/container'
-import { List } from '@/components/list'
+import { PageHeader } from '@/components/page-header'
+import { paths } from '@/config/paths'
 import { projects } from '@/content/placeholder'
 
 export const metadata: Metadata = { title: 'Work · Frisson' }
 
 const WorkPage = () => (
-    <main>
-        <Container>
-            <section className={styles.intro}>
-                <h1 className={styles.title}>Work</h1>
-                <p className={styles.lead}>
-                    We take on a handful of projects at a time and see each one
-                    through, from first sketch to final commit. Case studies are
-                    on their way; for now, here is what we are making.
-                </p>
-                <List items={projects} />
-            </section>
-        </Container>
+    <main className={`${styles.page} ${styles.flow}`}>
+        <PageHeader page="Work" />
+        <p className={styles.statement}>
+            A handful of projects at a time, each seen through from first sketch
+            to final commit.
+        </p>
+        <ul className={styles['work-grid']}>
+            {projects.map(({ label, href, slug, description }) => (
+                <li className={styles['work-tile']} key={label}>
+                    {/* ponytail: grey block until projects have images */}
+                    <div className={styles['work-image']} />
+                    <div className={styles['work-meta']}>
+                        {href && (
+                            <a
+                                className={styles.link}
+                                href={href}
+                                rel="noopener noreferrer"
+                                target="_blank"
+                            >
+                                {label}
+                            </a>
+                        )}
+                        {slug && (
+                            <Link
+                                className={styles.link}
+                                href={paths.workDetail.getHref(slug)}
+                            >
+                                {label}
+                            </Link>
+                        )}
+                        {!(href || slug) && <span>{label}</span>}
+                        <span className={styles.small}>{description}</span>
+                    </div>
+                </li>
+            ))}
+            <li className={styles['work-more']}>More on the way.</li>
+        </ul>
     </main>
 )
 
