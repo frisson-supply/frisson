@@ -1,0 +1,35 @@
+@layer components {
+    .list {
+        list-style: none;
+    }
+
+    .item {
+        display: flex;
+        gap: var(--space-md);
+        align-items: baseline;
+        justify-content: space-between;
+        padding-block: 0.625rem;
+        border-block-end: 1px solid var(--color-border);
+
+        &:first-child {
+            border-block-start: 1px solid var(--color-border);
+        }
+    }
+
+    .desc {
+        font-size: var(--font-size-sm);
+        color: var(--color-muted-foreground);
+        text-align: end;
+    }
+
+    .link {
+        color: inherit;
+        text-decoration: underline;
+        text-underline-offset: var(--underline-offset);
+        transition: color 0.15s ease;
+
+        &:hover {
+            color: var(--color-bright);
+        }
+    }
+}

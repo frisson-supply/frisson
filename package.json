@@ -1,14 +1,30 @@
 {
-  "name": "frisson-temp",
-  "private": true,
-  "version": "0.0.1",
-  "type": "module",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
-  },
-  "devDependencies": {
-    "vite": "^7.3.0"
-  }
+    "name": "frisson",
+    "version": "0.1.0",
+    "private": true,
+    "scripts": {
+        "dev": "next dev",
+        "build": "next build",
+        "start": "next start",
+        "lint": "biome check",
+        "prepare": "husky",
+        "format": "biome check --write"
+    },
+    "dependencies": {
+        "geist": "^1.7.1",
+        "next": "16.2.9",
+        "react": "19.2.0",
+        "react-dom": "19.2.0"
+    },
+    "devDependencies": {
+        "@biomejs/biome": "2.5.15",
+        "@commitlint/cli": "^20.1.0",
+        "@commitlint/config-conventional": "^20.0.0",
+        "@types/node": "^20",
+        "@types/react": "^19",
+        "@types/react-dom": "^19",
+        "husky": "^9.1.7",
+        "typescript": "^5"
+    },
+    "packageManager": "pnpm@10.21.0+sha512.da3337dbe43571e84cec9a3a28fbb8b35b8c8e59cef78af8b738e3eb6c8b1b4f87ceebb9c7b2c2a0ee9e33ea5b9f22"
 }
