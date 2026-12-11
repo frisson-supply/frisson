@@ -1,5 +1,3 @@
-import type { CSSProperties } from 'react'
-
 import { PageHeader } from '@/components/page-header'
 import { clients } from '@/content/placeholder'
 
@@ -17,18 +15,13 @@ const HomePage = () => (
                 {clients.map(({ label, logo }) => (
                     <li className={styles.client} key={label}>
                         {logo ? (
-                            <span
+                            // biome-ignore lint/performance/noImgElement: svg wordmarks, not photos
+                            <img
+                                alt={label}
                                 className={styles['client-logo']}
                                 data-client={label}
-                                style={
-                                    {
-                                        '--logo': `url("${logo}")`,
-                                    } as CSSProperties
-                                }
-                            >
-                                {/* biome-ignore lint/performance/noImgElement: sizing box for the mask, the pixels stay hidden */}
-                                <img alt={label} src={logo} />
-                            </span>
+                                src={logo}
+                            />
                         ) : (
                             label
                         )}

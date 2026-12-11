@@ -1,6 +1,6 @@
 # Logos
 
-White silhouettes on a transparent ground, used as CSS masks so they take the site text colour.
+Filled with the site text colour (`#0a0a0a`) and shown as images.
 
 - `postnl.svg` — lettering and crown from the official logo, https://cdn.postnl.nl/images/icons/svg/logo-default.svg (same file as https://commons.wikimedia.org/wiki/File:PostNL_logo_fullcolor.svg). The orange field is left off so it sits with the other wordmarks.
 - `auping.svg` — https://www.auping.com/images/Logo-Auping-white.svg
