@@ -79,19 +79,50 @@
     }
 
     .client-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
-        gap: var(--space-md);
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-lg) var(--space-xl);
+        align-items: center;
         list-style: none;
     }
 
     .client {
-        display: grid;
-        place-items: center;
-        height: 6rem;
-        font-size: var(--font-size-sm);
-        color: var(--color-muted-foreground);
-        background-color: var(--color-surface);
+        display: flex;
+        align-items: center;
+    }
+
+    /* white logo silhouettes, masked so they follow the text colour.
+       the image only supplies the aspect ratio; it is not what you see */
+    .client-logo {
+        display: block;
+        line-height: 0;
+        color: var(--color-foreground);
+        background-color: currentColor;
+        -webkit-mask-image: var(--logo);
+        mask-image: var(--logo);
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+
+        & img {
+            display: block;
+            width: auto;
+            height: 1.35rem;
+            opacity: 0;
+        }
+
+        /* crown sits above the word, so the mark needs more height to match */
+        &[data-client="PostNL"] img {
+            height: 1.9rem;
+        }
+
+        /* official lockup includes a rule above the word */
+        &[data-client="Auping"] img {
+            height: 1.55rem;
+        }
     }
 
     /* about */

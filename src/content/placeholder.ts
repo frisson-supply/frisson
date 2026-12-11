@@ -4,6 +4,8 @@ export type Entry = {
     href?: string
     slug?: string
     description: string
+    // monochrome mark in /public, masked to the text colour
+    logo?: string
 }
 
 export const projects: Entry[] = [
@@ -165,12 +167,38 @@ export const cases: Case[] = [
     },
 ]
 
-// ponytail: made-up names, swap for the real client list
+// ponytail: descriptions are still blank
 export const clients: Entry[] = [
-    { label: 'Client A', description: 'brand & website, 2025' },
-    { label: 'Client B', description: 'design system, 2024' },
-    { label: 'Client C', description: 'web app, 2024' },
-    { label: 'Client D', description: 'e-commerce, 2023' },
+    {
+        label: 'PostNL',
+        description: 'TODO: Fabrice to write',
+        logo: '/logos/postnl.svg',
+    },
+    {
+        label: 'Auping',
+        description: 'TODO: Fabrice to write',
+        logo: '/logos/auping.svg',
+    },
+    {
+        label: 'Booking.com',
+        description: 'TODO: Fabrice to write',
+        logo: '/logos/booking.svg',
+    },
+    {
+        label: 'Fairphone',
+        description: 'TODO: Fabrice to write',
+        logo: '/logos/fairphone.svg',
+    },
+    {
+        label: 'Racket Tuning',
+        description: 'TODO: Fabrice to write',
+        logo: '/logos/racket-tuning.placeholder.svg',
+    },
+    {
+        label: 'Mai',
+        description: 'TODO: Fabrice to write',
+        logo: '/logos/mai.placeholder.svg',
+    },
 ]
 
 export const notes: Entry[] = [
