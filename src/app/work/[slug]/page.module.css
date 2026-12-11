@@ -100,14 +100,36 @@
     }
 
     .title {
+        min-width: 0;
         font-size: clamp(6rem, 12.5vw, 11.25rem);
         font-weight: var(--font-weight-medium);
         line-height: 0.88;
         letter-spacing: -0.05em;
+        overflow-wrap: break-word;
+    }
+
+    /* one long word, so the display size comes down until it fits the column */
+    .title-long {
+        font-size: clamp(2.6rem, 12vw, 7rem);
+
+        @media (min-width: 48em) {
+            font-size: clamp(3rem, 7vw, 7rem);
+        }
     }
 
     .hero-image {
         aspect-ratio: 4 / 5;
+    }
+
+    .hero-mark {
+        display: grid;
+        place-items: center;
+
+        & img {
+            width: min(66%, 16rem);
+            height: 4.5rem;
+            object-fit: contain;
+        }
     }
 
     /* the rule follows the text colour, so it fades with it */

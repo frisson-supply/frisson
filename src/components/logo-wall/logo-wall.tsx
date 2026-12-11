@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 
 import styles from './logo-wall.module.css'
@@ -8,7 +9,7 @@ const VISIBLE = 4
 const LOOP_MS = 1500
 const DURATION_MS = 900
 
-type Logo = { label: string; src: string }
+type Logo = { label: string; src: string; href?: string }
 
 const shuffle = <T,>(list: T[]) => {
     const copy = [...list]
@@ -29,21 +30,35 @@ const Tile = ({
     logo: Logo
     leaving: Logo | null
     animate: boolean
-}) => (
-    <li className={styles.tile}>
-        {leaving ? (
-            // biome-ignore lint/performance/noImgElement: svg wordmark, not a photo
-            <img alt="" className={styles.leave} src={leaving.src} />
-        ) : null}
-        {/* biome-ignore lint/performance/noImgElement: svg wordmark, not a photo */}
-        <img
-            alt={logo.label}
-            className={animate ? styles.enter : styles.logo}
-            key={logo.src}
-            src={logo.src}
-        />
-    </li>
-)
+}) => {
+    const mark = (
+        <>
+            {leaving ? (
+                // biome-ignore lint/performance/noImgElement: svg wordmark, not a photo
+                <img alt="" className={styles.leave} src={leaving.src} />
+            ) : null}
+            {/* biome-ignore lint/performance/noImgElement: svg wordmark, not a photo */}
+            <img
+                alt={logo.label}
+                className={animate ? styles.enter : styles.logo}
+                key={logo.src}
+                src={logo.src}
+            />
+        </>
+    )
+
+    return (
+        <li className={styles.tile}>
+            {logo.href ? (
+                <Link className={styles.hit} href={logo.href}>
+                    {mark}
+                </Link>
+            ) : (
+                <div className={styles.hit}>{mark}</div>
+            )}
+        </li>
+    )
+}
 
 const LogoWall = ({ logos }: { logos: Logo[] }) => {
     const count = Math.min(VISIBLE, logos.length)

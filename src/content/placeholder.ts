@@ -4,7 +4,7 @@ export type Entry = {
     href?: string
     slug?: string
     description: string
-    // monochrome mark in /public, masked to the text colour
+    // monochrome mark in /public
     logo?: string
 }
 
@@ -167,39 +167,72 @@ export const cases: Case[] = [
     },
 ]
 
-// ponytail: descriptions are still blank
+// ponytail: descriptions are still blank. drafts are the clients that have no
+// case yet, so the logo wall has somewhere to link
+export type CaseDraft = {
+    slug: string
+    label: string
+    description: string
+    colour: string
+    logo?: string
+}
+
 export const clients: Entry[] = [
     {
         label: 'PostNL',
+        slug: 'postnl',
         description: 'TODO: Fabrice to write',
         logo: '/logos/postnl.svg',
     },
     {
         label: 'Auping',
+        slug: 'auping',
         description: 'TODO: Fabrice to write',
         logo: '/logos/auping.svg',
     },
     {
         label: 'Booking.com',
+        slug: 'booking',
         description: 'TODO: Fabrice to write',
         logo: '/logos/booking.svg',
     },
     {
         label: 'Fairphone',
+        slug: 'fairphone',
         description: 'TODO: Fabrice to write',
         logo: '/logos/fairphone.svg',
     },
     {
         label: 'Racket Tuning',
+        slug: 'racket-tuning',
         description: 'TODO: Fabrice to write',
         logo: '/logos/racket-tuning.placeholder.svg',
     },
     {
         label: 'Mai',
+        slug: 'mai',
         description: 'TODO: Fabrice to write',
         logo: '/logos/mai.placeholder.svg',
     },
 ]
+
+const draftColour = '#3a0803'
+
+export const caseDrafts: CaseDraft[] = clients.flatMap((client) => {
+    if (!client.slug || cases.some((item) => item.slug === client.slug)) {
+        return []
+    }
+
+    return [
+        {
+            slug: client.slug,
+            label: client.label,
+            description: 'Case study coming soon.',
+            colour: draftColour,
+            logo: client.logo,
+        },
+    ]
+})
 
 export const notes: Entry[] = [
     { label: 'Racket Tuning: first sketches', description: 'coming soon' },
