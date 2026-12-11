@@ -1,0 +1,168 @@
+@layer components {
+    /* the bottom padding clears the fixed nav on phones, where it would sit on
+       the copyright line */
+    .footer {
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+        padding: 6rem var(--page-margin) 6.5rem;
+        background-color: var(--color-background);
+        border-block-start: 1px solid var(--color-border);
+    }
+
+    /* stacked on phones with the cards first, a row from 64em with the
+       wordmark on the left */
+    .main {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 2.5rem;
+    }
+
+    /* container units let the wordmark fill whatever width the row leaves it */
+    .brand {
+        flex: 1;
+        container-type: inline-size;
+    }
+
+    /* the brand square stands in for the full stop, on the baseline */
+    .wordmark {
+        font-size: 28cqi;
+        font-weight: var(--font-weight-medium);
+        line-height: 1;
+        letter-spacing: -0.04em;
+
+        &::after {
+            display: inline-block;
+            width: 0.17em;
+            height: 0.17em;
+            margin-inline-start: 0.06em;
+            content: "";
+            background-color: var(--color-bright);
+        }
+    }
+
+    .socials {
+        display: flex;
+        gap: var(--space-lg);
+        list-style: none;
+    }
+
+    .social {
+        text-decoration: none;
+        transition: color 0.15s ease;
+
+        &::after {
+            margin-inline-start: 0.5rem;
+            color: var(--color-muted-foreground);
+            content: "↗" / "";
+        }
+
+        &:hover {
+            color: var(--color-bright);
+        }
+    }
+
+    .cards {
+        display: grid;
+        gap: var(--space-md);
+        list-style: none;
+    }
+
+    .card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        aspect-ratio: 374 / 200;
+        padding: var(--space-lg);
+        font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+        line-height: 1.35;
+        color: hsl(0deg 0% 100%);
+        letter-spacing: -0.01em;
+        overflow-wrap: anywhere;
+        text-decoration: none;
+        background-color: var(--card);
+        transition: background-color 0.2s ease;
+
+        @media (hover: hover) and (pointer: fine) {
+            &:hover {
+                background-color: color-mix(
+                    in oklch,
+                    var(--card),
+                    hsl(0deg 0% 100%) 10%
+                );
+            }
+        }
+    }
+
+    .deep {
+        --card: var(--color-deep);
+    }
+
+    .bright {
+        --card: var(--color-bright);
+    }
+
+    .badge {
+        display: grid;
+        place-items: center;
+        align-self: flex-end;
+        width: 2rem;
+        aspect-ratio: 1;
+        font-size: var(--font-size-base);
+        color: var(--card);
+        background-color: hsl(0deg 0% 100%);
+    }
+
+    .card-title,
+    .card-sub {
+        display: block;
+    }
+
+    .card-sub {
+        opacity: 0.65;
+    }
+
+    .small {
+        font-size: var(--font-size-sm);
+        color: var(--color-muted-foreground);
+    }
+
+    /* ponytail: one top-level block so the breakpoints live in one place */
+    @media (min-width: 40em) {
+        .cards {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .card {
+            aspect-ratio: 344 / 256;
+        }
+    }
+
+    @media (min-width: 64em) {
+        .footer {
+            padding-block: 10rem var(--space-md);
+        }
+
+        .main {
+            flex-direction: row;
+            align-items: flex-end;
+        }
+
+        /* pulls the gap under the baseline out, so the letters sit on the
+           cards' bottom edge */
+        .wordmark {
+            margin-block-end: -0.14em;
+        }
+
+        .socials {
+            flex-direction: column;
+            gap: 0.75rem;
+            align-items: flex-end;
+        }
+
+        .cards {
+            flex-shrink: 0;
+            width: calc(50% - var(--space-md) / 2);
+        }
+    }
+}
