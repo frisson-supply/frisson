@@ -203,6 +203,12 @@ export const clients: Entry[] = [
         logo: '/logos/fairphone.svg',
     },
     {
+        label: 'Kingspan',
+        slug: 'kingspan',
+        description: 'TODO: Fabrice to write',
+        logo: '/logos/kingspan.svg',
+    },
+    {
         label: 'Racket Tuning',
         slug: 'racket-tuning',
         description: 'TODO: Fabrice to write',

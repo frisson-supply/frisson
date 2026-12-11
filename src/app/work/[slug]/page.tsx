@@ -78,7 +78,7 @@ const DraftCase = ({ draft }: { draft: CaseDraft }) => (
                 />
                 <h1
                     className={
-                        draft.label.length > 8
+                        draft.label.length >= 8
                             ? `${styles.title} ${styles['title-long']}`
                             : styles.title
                     }
