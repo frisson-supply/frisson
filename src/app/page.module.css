@@ -78,38 +78,6 @@
         gap: var(--space-md);
     }
 
-    .client-grid {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--space-lg) var(--space-xl);
-        align-items: center;
-        list-style: none;
-    }
-
-    .client {
-        display: flex;
-        align-items: center;
-    }
-
-    /* the global img rule caps width at 100%, which collapses a logo whose
-       box is sized by the image itself */
-    .client-logo {
-        display: block;
-        width: auto;
-        max-width: none;
-        height: 1.35rem;
-
-        /* crown sits above the word, so the mark needs more height to match */
-        &[data-client="PostNL"] {
-            height: 1.9rem;
-        }
-
-        /* official lockup includes a rule above the word */
-        &[data-client="Auping"] {
-            height: 1.55rem;
-        }
-    }
-
     /* about */
     .columns {
         display: flex;

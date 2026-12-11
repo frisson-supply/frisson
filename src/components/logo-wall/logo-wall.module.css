@@ -1,0 +1,51 @@
+@layer components {
+    .list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-md);
+        list-style: none;
+
+        @media (min-width: 48em) {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+
+    .tile {
+        display: grid;
+        place-items: center;
+        height: 6rem;
+        overflow: hidden;
+        background-color: var(--color-surface);
+    }
+
+    .logo,
+    .enter,
+    .leave {
+        grid-area: 1 / 1;
+        width: 66%;
+        height: 2.4rem;
+        object-fit: contain;
+    }
+
+    .enter {
+        animation: enter 0.9s cubic-bezier(0.87, 0, 0.13, 1) 0.1s both;
+    }
+
+    .leave {
+        animation: leave 0.9s cubic-bezier(0.87, 0, 0.13, 1) both;
+    }
+
+    @keyframes enter {
+        from {
+            opacity: 0;
+            transform: translateY(50%);
+        }
+    }
+
+    @keyframes leave {
+        to {
+            opacity: 0;
+            transform: translateY(-50%);
+        }
+    }
+}

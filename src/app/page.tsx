@@ -1,7 +1,12 @@
+import { LogoWall } from '@/components/logo-wall'
 import { PageHeader } from '@/components/page-header'
 import { clients } from '@/content/placeholder'
 
 import styles from './page.module.css'
+
+const logos = clients.flatMap(({ label, logo }) =>
+    logo ? [{ label, src: logo }] : []
+)
 
 const HomePage = () => (
     <main className={styles.page}>
@@ -11,23 +16,7 @@ const HomePage = () => (
         </p>
         <section className={styles.clients}>
             <h2 className={styles.small}>Worked with</h2>
-            <ul className={styles['client-grid']}>
-                {clients.map(({ label, logo }) => (
-                    <li className={styles.client} key={label}>
-                        {logo ? (
-                            // biome-ignore lint/performance/noImgElement: svg wordmarks, not photos
-                            <img
-                                alt={label}
-                                className={styles['client-logo']}
-                                data-client={label}
-                                src={logo}
-                            />
-                        ) : (
-                            label
-                        )}
-                    </li>
-                ))}
-            </ul>
+            <LogoWall logos={logos} />
         </section>
     </main>
 )
